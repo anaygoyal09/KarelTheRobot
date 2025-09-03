@@ -1,0 +1,44 @@
+/*
+F1 = moveForward();
+F2 = turnLeft();
+F3 = turnAround();
+F4 = turnRight();
+F5 = pickBeeper();
+F6 = dropBeeper();
+*/
+
+void mowTheLawn()
+{
+    repeat(3)
+    {
+        moveInLine();
+        turnLeft();
+        moveForward();
+        turnLeft();
+        moveInLine();
+        turnRight();
+        moveForward();
+        turnRight();
+    }
+    
+}
+
+
+
+
+void moveInLine()
+{
+    repeat(7)
+    {
+        if(beeperAhead())
+        {
+            moveForward();
+            pickBeeper();
+        }
+        else
+        {
+            moveForward();
+        }
+    }
+    
+}

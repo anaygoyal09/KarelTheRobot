@@ -1,0 +1,67 @@
+/*
+F1 = moveForward();
+F2 = turnLeft();
+F3 = turnAround();
+F4 = turnRight();
+F5 = pickBeeper();
+F6 = dropBeeper();
+*/
+
+void quantizeBits()
+{
+    turnLeft();
+    repeat(10)
+    {
+        repeat(5)
+        {
+            moveForward();
+            
+        }
+        
+        if(!onBeeper())
+        {
+            turnAround();
+            repeat(5)
+            {
+                moveForward();
+                if(onBeeper())
+                {
+                    pickBeeper();
+                }
+                
+            }
+        }
+        else
+        {
+            while(frontIsClear())
+            {
+                if(!onBeeper())
+                {
+                    dropBeeper();
+                    
+                }
+                moveForward();
+            }
+            if(!onBeeper())
+            {
+                dropBeeper();
+            }
+            turnAround();
+            while(frontIsClear())
+            {
+                
+                moveForward();
+            }
+        }
+        turnLeft();
+        if(frontIsClear())
+        {
+            moveForward();
+            
+        }
+        turnLeft();
+    }
+}
+
+
+

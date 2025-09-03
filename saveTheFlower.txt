@@ -1,0 +1,39 @@
+/*
+F1 = moveForward();
+F2 = turnLeft();
+F3 = turnAround();
+F4 = turnRight();
+F5 = pickBeeper();
+F6 = dropBeeper();
+*/
+
+void saveTheFlower()
+{
+    moveForward();
+    pickBeeper();
+    climbup();
+    dropBeeper();
+    climbdown();
+}
+
+void climbup()
+{
+    repeat(4) {
+        turnLeft();
+        moveForward();
+        moveForward();
+        turnRight();
+        moveForward();
+    }
+}
+
+void climbdown()
+{
+    repeat(4) {
+        moveForward();
+        turnRight();
+        moveForward();
+        moveForward();
+        turnLeft();
+    }
+}

@@ -1,0 +1,45 @@
+/*
+F1 = moveForward();
+F2 = turnLeft();
+F3 = turnAround();
+F4 = turnRight();
+F5 = pickBeeper();
+F6 = dropBeeper();
+*/
+
+void fetchTheStars()
+{
+    turnLeft();
+    moveForward();
+    
+    getStar();
+    repeat(9)
+    {
+        dropBeeper();
+        turnLeft();
+        moveForward();
+        turnLeft();
+        moveForward();
+        getStar();
+        
+    }
+    dropBeeper();
+}
+
+void getStar()
+{
+    if(frontIsClear())
+    {
+        moveForward();
+        getStar();
+    }
+    else
+    {
+        turnAround();
+        pickBeeper();
+    }
+    moveForward();
+}
+
+
+
